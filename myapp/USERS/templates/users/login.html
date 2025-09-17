@@ -1,0 +1,21 @@
+{% extends 'layout.html' %}
+
+{%  block title %}
+    User Login
+{% endblock %}
+
+{% block content %}
+    <h3>Login here!</h3>
+    <div class="login-form">
+        <form action="{% url 'users:login' %}" 
+            method="post"
+            class="form-with-validation">
+            {% csrf_token %}
+            {{ form }}
+            {% if request.GET.next %}
+                <input type="hidden" name="next" value="{{request.GET.next}}"/>
+            {% endif %}
+            <button type="submit" class="submit-button">Submit</button>
+        </form>
+    </div>
+{% endblock %}

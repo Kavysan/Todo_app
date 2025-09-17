@@ -1,0 +1,50 @@
+{% extends 'layout.html' %}
+
+{%  block title %}
+    Todo Table
+{% endblock %}
+
+{% block content %}
+    <h3>To-do List</h3>
+
+    <form method="post" action="{% url 'tables:add_task' %}" class="add-task-form">
+        {% csrf_token %}
+        <input type="text" name="task" placeholder="New task" class="task-input" required />
+        <button type="submit" class="add-task-button">+ Add Task</button>
+    </form>
+    
+    <table>
+    <thead>
+        <tr>
+            <th>Task</th>
+            <th>Status</th>
+            <th>Date Created</th>
+            <th>Date Completed</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for t in todo %}
+            <tr class="{% if t.status %} completed {% endif %}">
+                <td>{{t.task}}</td>
+                <td>
+                    <form method="post" action="{% url 'tables:update_status' t.id %}">
+                        {% csrf_token %}
+                        <input type="checkbox" {% if t.status %}checked{% endif %} 
+                            onchange="this.form.submit()">
+                    </form>
+                </td>
+                <td>{{t.date_created}}</td>
+                <td>{{t.date_completed}}</td>
+                <td>
+                    <form action="{% url 'tables:delete_task' t.pk %}" method="post" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="delete-button" aria-label="delete" >❌</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+    </table>
+
+{% endblock %}
